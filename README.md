@@ -1,6 +1,6 @@
 # analog2uvc
 
-Turn analog FPV video into a digital USB signal with the **lowest latency possible**, using an off‑the‑shelf **MS2107** capture board.
+Turn analog FPV video into a digital USB signal with the **lowest latency possible**, using an off‑the‑shelf **MS2107** capture board. IF THE VIDEO IS BLACK AND WHITE, RECONNECT THE MODULE WITH THE DRONE ON (will fix it in a future).
 
 > [!WARNING]
 > **Ongoing project.** The firmware has known issues syncing the video when the drone loses signal: when RSSI drops too low, the video can go **black instead of showing the usual analog noise**. It is mostly fixed right now, but not 100 %. Keep this in mind before you build it.
