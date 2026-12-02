@@ -2,8 +2,8 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
-rem Windows launcher: double-click to open the graphical interface.
-rem It also accepts arguments, for example:
+rem Lanzador para Windows: doble clic para abrir la interfaz grafica.
+rem Tambien acepta argumentos, por ejemplo:
 rem   flash.bat firmware.bin
 rem   flash.bat --check firmware.bin
 
@@ -18,15 +18,15 @@ if not defined PYTHON (
 )
 if not defined PYTHON (
     echo.
-    echo [ERROR] Python 3 was not found.
-    echo Install Python from https://www.python.org/downloads/
-    echo and tick the "Add Python to PATH" option.
+    echo [ERROR] No se ha encontrado Python 3.
+    echo Instala Python desde https://www.python.org/downloads/
+    echo y marca la opcion "Add Python to PATH".
     echo.
     pause
     exit /b 1
 )
 
-echo Creating the Python environment in .venv ...
+echo Creando entorno de Python en .venv ...
 %PYTHON% -m venv .venv
 if errorlevel 1 goto :fail
 
@@ -34,7 +34,7 @@ if errorlevel 1 goto :fail
 ".venv\Scripts\python.exe" -c "import hid" >nul 2>nul
 if not errorlevel 1 goto :launch
 
-echo Installing the hidapi dependency ...
+echo Instalando la dependencia hidapi ...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
 if errorlevel 1 goto :fail
 
@@ -45,7 +45,7 @@ exit /b 0
 
 :fail
 echo.
-echo [ERROR] Something went wrong. Read the message above.
+echo [ERROR] Algo ha fallado. Lee el mensaje de arriba.
 echo.
 pause
 exit /b 1
