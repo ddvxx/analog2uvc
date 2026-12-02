@@ -16,10 +16,14 @@ A simple way to transform your analog video to digital with the lowest latency p
  - Optionally you can search for a slim heatsink that can go in the case and put it on the ms2107, it gets pretty hot when running for a while. You can even make one with a coke can in order to disipate some heat.
 
 # Steps
-1. With the 3d printed parts, take the case and pass the cables the module comes with and pass them througth the header pin's hole. Solder them like in the image, normally the pinout for the diversity modules is universal, but make sure yours is the same.
+1. With the 3d printed parts, take the case and pass the cables the module comes with and pass them througth the header pin's hole. Solder them like in the image, normally the pinout for the diversity modules is universal, but make sure yours is the same. Bend the header pins if once you connect the module it stays up higher.
 <img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/0c8ef276-e291-4554-865d-937080fd9958" /> 
 
 3. Just connect the ms2107 pcb to the cables and insert it in the case, next connect the module and put the cover for it.
 <img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/b74cbf97-b2eb-4306-b807-6b2e3bdf2ef5" /> <img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/e242f135-65d9-48fd-b973-7e14e1146cd0" />
 
-5. Now we have to flash the almost fixed firmware. 
+5. Now we have to flash the almost fixed firmware. Connect the ms2107 to the pc, check if it is connected with the command
+6. Lastly, connect it to an uvc app in your device. Once connected, i usually select the **800 x 600 resolution and 60fps in MJPEG**. If you are using meta quest, download **HDMILink on the meta store** and use it as your main uvc app.
+<img width="2560" height="1920" alt="image" src="https://github.com/user-attachments/assets/b7b50034-de03-45c7-b410-39ebb6988fee" />
+
+8. **ENJOY!**
