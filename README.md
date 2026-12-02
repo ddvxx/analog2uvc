@@ -12,3 +12,4 @@ A simple way to transform your analog video to digital with the lowest latency p
 1. With the 3d printed parts, take the case and pass the cables the module comes with and pass them througth the header pin's hole. Solder them like in the image, normally the pinout for the diversity modules is universal, but make sure yours is the same.
 2. Just connect the ms2107 pcb to the cables and insert it in the case, next connect the module and put the cover for it.
 3. Now we have to flash the almost fixed firmware. 
+<img width="1920" height="2560" alt="5801176846442369761" src="https://github.com/user-attachments/assets/09c5b5b8-bd83-4d84-872d-e22505a329e7" />
