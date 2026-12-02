@@ -74,22 +74,22 @@ The ready‑to‑flash image is already in this folder: **`MS2107_desync_fix_v1.
 2. **Connect the MS2107** to your PC with a **data** USB cable.
 3. **Double‑click `flash.bat`.**
    The first run creates a `.venv` folder and installs `hidapi` automatically (internet needed once).
-4. In the window, click **“Elegir .bin...”** and pick **`MS2107_desync_fix_v1.bin`** from this folder.
-5. Check the detected device info, then click **“Flashear firmware”**.
+4. In the window, click **“Choose .bin...”** and pick **`MS2107_desync_fix_v1.bin`** from this folder.
+5. Check the detected device info, then click **“Flash firmware”**.
 6. **Wait ~20–30 seconds.** Do **not** unplug the device or close the app while it writes.
 7. When it says the firmware was installed and verified, **unplug and replug** the MS2107 to load it.
 
 > [!IMPORTANT]
 > A backup of your original EEPROM is saved automatically to `backups/eeprom_backup_<date>.bin`. **Keep that file** — it's your way back to the previous firmware.
 
-That's it. The button labels in the app are in Spanish:
+That's it. The app is in English; these are the buttons you'll use:
 
 | Button | Meaning |
 |---|---|
-| **Buscar de nuevo** | Scan for the device again |
-| **Elegir .bin...** | Choose the `.bin` image |
-| **Flashear firmware** | Flash the firmware |
-| **Cerrar** | Close |
+| **Rescan** | Scan for the device again |
+| **Choose .bin...** | Choose the `.bin` image |
+| **Flash firmware** | Flash the firmware |
+| **Close** | Close the app |
 
 > Also works by **dragging** `MS2107_desync_fix_v1.bin` onto `flash.bat`, but that opens the console mode and asks for confirmation in the terminal.
 
@@ -115,7 +115,7 @@ The idea is simple:
 
 1. Connect the device.
 2. Pick the `.bin` image.
-3. Press **Flashear firmware**.
+3. Press **Flash firmware**.
 
 Before writing anything, the tool checks that the image really is for an MS2107 and that the connected device is an MS2107. Then it saves a backup of the EEPROM and verifies the write by reading the chip back.
 
@@ -126,8 +126,8 @@ Before writing anything, the tool checks that the image really is for an MS2107 
 1. Install **Python 3.9+** from <https://www.python.org/downloads/>. Tick **“Add Python to PATH”**.
 2. Double‑click **`flash.bat`**. The first run creates a `.venv` environment and installs `hidapi` automatically.
 3. Connect the MS2107 over USB.
-4. Click **“Elegir .bin...”** and select the firmware image (`MS2107_desync_fix_v1.bin`).
-5. Review the info shown and click **“Flashear firmware”**.
+4. Click **“Choose .bin...”** and select the firmware image (`MS2107_desync_fix_v1.bin`).
+5. Review the info shown and click **“Flash firmware”**.
 6. Wait for it to finish (~20–30 seconds) and **do not unplug** the device while it writes.
 7. When done, unplug and replug the device.
 

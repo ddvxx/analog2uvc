@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Lanzador para Linux/macOS.
+# Linux/macOS launcher.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 PYTHON="${PYTHON:-python3}"
 
 if [ ! -x ".venv/bin/python" ]; then
-    echo "Creando entorno de Python en .venv ..."
+    echo "Creating the Python environment in .venv ..."
     "$PYTHON" -m venv .venv
 fi
 
 if ! .venv/bin/python -c "import hid" >/dev/null 2>&1; then
-    echo "Instalando la dependencia hidapi ..."
+    echo "Installing the hidapi dependency ..."
     .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt
 fi
 
