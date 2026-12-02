@@ -1,29 +1,266 @@
 # analog2uvc
-A simple way to transform your analog video to digital with the lowest latency possible. **This is an on going project in which i had problems with the firmware syncing the video when the drone lose signal, causing the video to black out when the rssi is too low (instead of showing the normal analog noise), right now i fixed it widely, but is not fixed fully yet, but before building it, i want you to be aware of this problem.**
 
-# Products needed
- - The main product is the **ms2107**, a video and audio IC with ADCs integrated in order to transform the analog video and output it as digital via USB 2.0. Luckily aliexpress, have the perfect product for it, without having to make any pcb solder or difficult mounting. Just get this mounted PCB (if not available search for another store): [CVBS To USB Capture AV CVBS (MS2107)](https://a.aliexpress.com/_EyIIVRu). I bougth the usb-c version, but you can select whatever you want, the 3d printed mounting case is compatible with both. If you are using quest headsets: you can try an usb-c splitter in order to separate the data and the charging if you have external battery or strap, something like this (i did not try it myself, so buy it by your own risk, with this model you should purchase the usb-a (normal usb) ms2107 pcb): [USB-C to USB-A(data) and USB-C(power)](https://a.aliexpress.com/_ExuUcmE).
-<img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/8f516727-706e-4e30-8fd9-63946cf6eb88" />
+Turn analog FPV video into a digital USB signal with the **lowest latency possible**, using an off‑the‑shelf **MS2107** capture board.
 
- - The second thing is a 1 x 9 header pin or even 3 jumper cables in order to connect the external FPV diversity module.
-<img width="1000" height="1000" alt="image" src="https://github.com/user-attachments/assets/172e548e-2cd6-418b-a0a5-44525884551b" />
+> [!WARNING]
+> **Ongoing project.** The firmware has known issues syncing the video when the drone loses signal: when RSSI drops too low, the video can go **black instead of showing the usual analog noise**. It is mostly fixed right now, but not 100 %. Keep this in mind before you build it.
 
- - Short cable or adapter to connect the pcb to the headset or other device, if you have a log cable like my is pretty uncomfortable and the latency could be worse, just get the shortest cable you can example: [90 degrees usbc to usbc](https://es.aliexpress.com/item/1005005371248824.html).
-   
- - The 3d printed parts are the third thing needed, you can just mount it wherever you want.
-<img width="1920" height="2560" alt="5801176846442369761" src="https://github.com/user-attachments/assets/9bf81b8c-2381-4ab6-91f4-aa2ce290463d" /><img width="1920" height="2560" alt="5801176846442369750" src="https://github.com/user-attachments/assets/2df8a715-bc8c-45fe-85ee-603cdee358c3" />
+|  |  |
+|---|---|
+| **In** | CVBS / AV analog video (FPV receiver, diversity module…) |
+| **Out** | UVC video over USB 2.0 (headset, phone, PC…) |
+| **Brain** | Macrosilicon **MS2107** (video + audio ADC → USB) |
+| **Latency** | As low as the analog → USB path allows |
 
- - Optionally you can search for a slim heatsink that can go in the case and put it on the ms2107, it gets pretty hot when running for a while. You can even make one with a coke can in order to disipate some heat.
+---
 
-# Steps
-1. With the 3d printed parts, take the case and pass the cables the module comes with and pass them througth the header pin's hole. Solder them like in the image, normally the pinout for the diversity modules is universal, but make sure yours is the same. Bend the header pins if once you connect the module it stays up higher.
-<img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/0c8ef276-e291-4554-865d-937080fd9958" /> 
+## 🛒 What you need
 
-3. Just connect the ms2107 pcb to the cables and insert it in the case, next connect the module and put the cover for it.
-<img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/b74cbf97-b2eb-4306-b807-6b2e3bdf2ef5" /> <img width="1920" height="2560" alt="image" src="https://github.com/user-attachments/assets/e242f135-65d9-48fd-b973-7e14e1146cd0" />
+| # | Item | Details |
+|---|---|---|
+| 1 | **MS2107 capture board** | Ready‑made PCB, no soldering or tricky mounting. Get it here: [CVBS To USB Capture AV CVBS (MS2107)](https://a.aliexpress.com/_EyIIVRu). I bought the USB‑C version, but any version works — the 3D‑printed case fits both. If the link is dead, search for another store selling the same board. |
+| 2 | **1×9 header pin** (or 3 jumper wires) | To connect the external FPV diversity module. |
+| 3 | **Short cable / adapter** | To connect the board to your headset or device. A long cable is uncomfortable and can add latency — use the shortest one you can find, e.g. [90° USB‑C to USB‑C](https://es.aliexpress.com/item/1005005371248824.html). |
+| 4 | **3D‑printed parts** | Case + cover. Mount it wherever you like. |
+| 5 | *(Optional)* **Slim heatsink** | The MS2107 gets quite hot after a while. A small heatsink inside the case helps — you can even cut one from a soda can. |
 
-5. Now we have to flash the almost fixed firmware. Connect the ms2107 to the pc, check if it is connected with the command
-6. Lastly, connect it to an uvc app in your device. Once connected, i usually select the **800 x 600 resolution and 60fps in MJPEG**. If you are using meta quest, download **HDMILink on the meta store** and use it as your main uvc app.
-<img width="2560" height="1920" alt="image" src="https://github.com/user-attachments/assets/b7b50034-de03-45c7-b410-39ebb6988fee" />
+<table>
+<tr>
+<td width="50%"><img alt="MS2107 CVBS to USB capture board" src="https://github.com/user-attachments/assets/8f516727-706e-4e30-8fd9-63946cf6eb88" /></td>
+<td width="50%"><img alt="1x9 header pin" src="https://github.com/user-attachments/assets/172e548e-2cd6-418b-a0a5-44525884551b" /></td>
+</tr>
+</table>
 
-8. **ENJOY!**
+**3D‑printed parts:**
+
+<table>
+<tr>
+<td width="50%"><img alt="3D printed case" src="https://github.com/user-attachments/assets/9bf81b8c-2381-4ab6-91f4-aa2ce290463d" /></td>
+<td width="50%"><img alt="3D printed cover" src="https://github.com/user-attachments/assets/2df8a715-bc8c-45fe-85ee-603cdee358c3" /></td>
+</tr>
+</table>
+
+> [!TIP]
+> **Using a Quest headset?** You can try a USB‑C splitter to separate data and charging when you use an external battery or strap — something like [USB‑C to USB‑A (data) + USB‑C (power)](https://a.aliexpress.com/_ExuUcmE). I haven't tested it myself, so buy at your own risk. With that splitter, get the **USB‑A (normal USB)** MS2107 board.
+
+---
+
+## 🔧 Build it
+
+### 1. Solder the header pins
+
+Pass the module cables through the header pin hole in the printed case and solder them as shown below. The pinout on diversity modules is usually universal, but **check that yours matches**. If the module sits too high once connected, bend the header pins.
+
+<img width="1920" height="2560" alt="Soldering the header pins" src="https://github.com/user-attachments/assets/0c8ef276-e291-4554-865d-937080fd9958" />
+
+### 2. Assemble the case
+
+Connect the MS2107 board to the cables, slide it into the case, plug in the diversity module and close the cover.
+
+<table>
+<tr>
+<td width="50%"><img alt="Board inside the case" src="https://github.com/user-attachments/assets/b74cbf97-b2eb-4306-b807-6b2e3bdf2ef5" /></td>
+<td width="50%"><img alt="Module and cover mounted" src="https://github.com/user-attachments/assets/e242f135-65d9-48fd-b973-7e14e1146cd0" /></td>
+</tr>
+</table>
+
+---
+
+## ⚡ Flash the firmware (the easy way)
+
+The ready‑to‑flash image is already in this folder: **`MS2107_desync_fix_v1.bin`**. You don't need to compile anything.
+
+1. **Install Python 3.9 or newer** from <https://www.python.org/downloads/> and tick **“Add Python to PATH”**.
+2. **Connect the MS2107** to your PC with a **data** USB cable.
+3. **Double‑click `flash.bat`.**
+   The first run creates a `.venv` folder and installs `hidapi` automatically (internet needed once).
+4. In the window, click **“Elegir .bin...”** and pick **`MS2107_desync_fix_v1.bin`** from this folder.
+5. Check the detected device info, then click **“Flashear firmware”**.
+6. **Wait ~20–30 seconds.** Do **not** unplug the device or close the app while it writes.
+7. When it says the firmware was installed and verified, **unplug and replug** the MS2107 to load it.
+
+> [!IMPORTANT]
+> A backup of your original EEPROM is saved automatically to `backups/eeprom_backup_<date>.bin`. **Keep that file** — it's your way back to the previous firmware.
+
+That's it. The button labels in the app are in Spanish:
+
+| Button | Meaning |
+|---|---|
+| **Buscar de nuevo** | Scan for the device again |
+| **Elegir .bin...** | Choose the `.bin` image |
+| **Flashear firmware** | Flash the firmware |
+| **Cerrar** | Close |
+
+> Also works by **dragging** `MS2107_desync_fix_v1.bin` onto `flash.bat`, but that opens the console mode and asks for confirmation in the terminal.
+
+---
+
+## 🎮 Use it
+
+Connect the MS2107 to a UVC app on your device. I usually pick **800 × 600 @ 60 fps in MJPEG**.
+
+On **Meta Quest**, install **HDMILink** from the Meta Store and use it as your main UVC app.
+
+<img width="2560" height="1920" alt="UVC app preview" src="https://github.com/user-attachments/assets/b7b50034-de03-45c7-b410-39ebb6988fee" />
+
+**Enjoy!** 🎉
+
+---
+
+# MS2107 Firmware Installer
+
+Standalone tool to install firmware on a Macrosilicon **MS2107** chip (CVBS/S‑Video → USB capture) **over USB itself**, with no external programmer.
+
+The idea is simple:
+
+1. Connect the device.
+2. Pick the `.bin` image.
+3. Press **Flashear firmware**.
+
+Before writing anything, the tool checks that the image really is for an MS2107 and that the connected device is an MS2107. Then it saves a backup of the EEPROM and verifies the write by reading the chip back.
+
+---
+
+## Quick start (Windows)
+
+1. Install **Python 3.9+** from <https://www.python.org/downloads/>. Tick **“Add Python to PATH”**.
+2. Double‑click **`flash.bat`**. The first run creates a `.venv` environment and installs `hidapi` automatically.
+3. Connect the MS2107 over USB.
+4. Click **“Elegir .bin...”** and select the firmware image (`MS2107_desync_fix_v1.bin`).
+5. Review the info shown and click **“Flashear firmware”**.
+6. Wait for it to finish (~20–30 seconds) and **do not unplug** the device while it writes.
+7. When done, unplug and replug the device.
+
+You can also drag a `.bin` file onto `flash.bat`, but that uses console mode and asks for confirmation from the keyboard.
+
+## Command line
+
+```bash
+# Only validate the image, no device needed
+python flash_ms2107.py --check firmware.bin
+
+# List connected Macrosilicon devices
+python flash_ms2107.py --list
+
+# Flash (asks for confirmation)
+python flash_ms2107.py firmware.bin
+
+# No confirmation (for scripts)
+python flash_ms2107.py -y firmware.bin
+```
+
+On Linux/macOS use `bash flash.sh` instead of `flash.bat` (it needs permission to access USB/HID; on Linux you usually need a udev rule or to run with the right permissions).
+
+## Using it from Python
+
+If you want to integrate it into another script, `flash()` does everything:
+
+```python
+from flash_ms2107 import flash
+
+backup = flash("firmware.bin")   # validate, detect and flash
+print("Backup:", backup)
+```
+
+You can also validate step by step:
+
+```python
+from flash_ms2107 import load_image, detect_ms2107, flash_firmware
+
+image = load_image("firmware.bin")   # raises ImageValidationError if invalid
+device = detect_ms2107()             # raises DeviceNotFoundError if no MS2107
+flash_firmware(device, image)
+```
+
+## What the image is checked for
+
+Before opening the device, `flash_ms2107.py` validates the file:
+
+- It exists, is not empty and does not exceed the 2 KB EEPROM.
+- **Magic** `0x0816` (or `0x3264`), the one the MS2107 ROM loads.
+  Images for MS2109, MS9123 or MS2109 D7 are rejected with a clear message.
+- **Code length** is coherent and the checksums fit inside the image.
+- The code area is not empty.
+- Header and code **checksums** (MS2107 variant).
+- The USB configuration bytes `0x0B–0x0F` are not all `0xFF` (the ROM needs them to enumerate correctly).
+
+If anything fails, the tool stops and **writes nothing**.
+
+## What the device is checked for
+
+- Exactly one MS2107 is connected.
+- The chip ID read from XDATA `0xF800` is `0xFF` (MS2107).
+- If another Macrosilicon chip is present, it stops and says so.
+- If the device doesn't show up, it reports an error with suggestions.
+
+## Safety while flashing
+
+Before writing:
+
+- Saves the current EEPROM to `backups/eeprom_backup_<date>.bin`.
+  **Keep that file**: it's the way back to the previous firmware.
+- Writes the 2 KB EEPROM.
+- Verifies by reading the whole content back.
+- If verification fails, it tries to restore the backup automatically and reports the result.
+
+Writing is byte by byte and takes about 20–30 seconds. Do not unplug the device or close the program during the process.
+
+## If the MS2107 is not detected
+
+Check:
+
+- The USB cable supports data (not charge only).
+- The device shows up in Device Manager.
+- No other program is using it.
+- There is no more than one MS2107 connected.
+
+You can run `python flash_ms2107.py --list` to see the detected Macrosilicon devices.
+
+If the device uses a custom VID:PID that isn't in the known list, pass it manually:
+
+```bash
+python flash_ms2107.py --vid 0x1234 --pid 0x5678 firmware.bin
+```
+
+## If the device stops enumerating
+
+This installer needs the MS2107 to enumerate over USB. If a bad firmware leaves it unable to enumerate, the EEPROM has to be rewritten with an external I2C programmer (for example an ESP32, Bus Pirate or CH341):
+
+- **24C16** EEPROM (2 KB), addresses `0x50–0x57`.
+- EEPROM supply at about **2.5 V**, with the MS2107 USB disconnected.
+- Restore the file from `backups/` or a valid MS2107 image.
+
+The main analog2uvc README has detailed recovery instructions for ESP32 and other programmers.
+
+## Where the firmware image comes from
+
+This installer's code doesn't include firmware, but the ready‑to‑flash image ships in this folder:
+
+- **`MS2107_desync_fix_v1.bin`** ← the one you should flash.
+
+Or build it yourself:
+
+```bash
+cd ../ms2107/eeprom
+make
+python build_eeprom.py eeprom_fw.bin eeprom_image.bin
+```
+
+Make sure you use `eeprom_image.bin` (the full image with header and checksums), not `eeprom_fw.bin` (code only).
+
+## Files in this folder
+
+| File | Description |
+|---|---|
+| `MS2107_desync_fix_v1.bin` | **Ready‑to‑flash firmware image** — use this one. |
+| `flash_ms2107.py` | Complete tool: validation, detection, backup, writing, verification and GUI. |
+| `flash.bat` | Windows launcher with automatic dependency install. |
+| `flash.sh` | Linux/macOS launcher. |
+| `requirements.txt` | `hidapi` dependency. |
+| `backups/` | Created when flashing; contains copies of the original EEPROM. |
+
+## Notes
+
+- It only writes to **MS2107**. It will not try to flash MS2109, MS9123 or MS2109 D7.
+- It does not “fix” checksums automatically: if an image is corrupt, regenerate it instead of forcing the write.
+- Firmware is loaded at boot, so unplug and replug the device after flashing.
