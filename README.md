@@ -1,4 +1,4 @@
-# analog2uvc
+# analog2uvc <a href="https://paypal.me/davexpert"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate with PayPal" height="50"></a>
 
 Turn analog FPV video into a digital USB signal with the **lowest latency possible**, using an off‑the‑shelf **MS2107** capture board. IF THE VIDEO IS BLACK AND WHITE, RECONNECT THE MODULE WITH THE DRONE ON (will fix it in a future).
 
@@ -11,8 +11,6 @@ Turn analog FPV video into a digital USB signal with the **lowest latency possib
 | **Out** | UVC video over USB 2.0 (headset, phone, PC…) |
 | **Brain** | Macrosilicon **MS2107** (video + audio ADC → USB) |
 | **Latency** | As low as the analog → USB path allows |
-
-<a href="https://paypal.me/davexpert"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate with PayPal" height="50"></a>
 
 ---
 
