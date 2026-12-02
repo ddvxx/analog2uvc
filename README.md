@@ -49,7 +49,7 @@ Turn analog FPV video into a digital USB signal with the **lowest latency possib
 
 ### 1. Solder the header pins
 
-Pass the module cables through the header pin hole in the printed case and solder them as shown below. The pinout on diversity modules is usually universal, but **check that yours matches**. If the module sits too high once connected, bend the header pins.
+Pass the module cables through the header pin hole in the printed case and solder them as shown below. The pinout on diversity modules is usually universal, but **check that yours matches**. If the module sits too high once connected, bend the header pins. Red is 5 volts, Black is ground and yellow is video, you can also connect white which is audio, but personally, I removed it.
 
 <img width="1920" height="2560" alt="Soldering the header pins" src="https://github.com/user-attachments/assets/0c8ef276-e291-4554-865d-937080fd9958" />
 
