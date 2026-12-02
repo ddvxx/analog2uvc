@@ -12,6 +12,8 @@ Turn analog FPV video into a digital USB signal with the **lowest latency possib
 | **Brain** | Macrosilicon **MS2107** (video + audio ADC → USB) |
 | **Latency** | As low as the analog → USB path allows |
 
+<a href="https://paypal.me/davexpert"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?logo=paypal&logoColor=white" alt="Donate with PayPal" height="20"></a>
+
 ---
 
 ## 🛒 What you need
